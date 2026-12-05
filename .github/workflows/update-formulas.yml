@@ -92,7 +92,10 @@ jobs:
           git config user.email "homebrew-tap-automation[bot]@users.noreply.github.com"
           git add "$FORMULA"
           git commit -m "chore: update $PROJECT to $RELEASE_TAG"
-          git push --force-with-lease \
+          # Pushing to a URL has no remote-tracking ref for the lease to check,
+          # so name the expected tip; empty means the branch must not exist yet.
+          expected="$(git rev-parse -q --verify "refs/remotes/origin/$branch" || true)"
+          git push --force-with-lease="refs/heads/$branch:$expected" \
             "https://x-access-token:${APP_TOKEN}@github.com/philband/homebrew-tap.git" \
             "HEAD:refs/heads/$branch"
           echo "changed=true" >> "$GITHUB_OUTPUT"
