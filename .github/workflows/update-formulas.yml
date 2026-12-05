@@ -108,7 +108,7 @@ jobs:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           BRANCH: ${{ steps.push.outputs.branch }}
         run: |
-          if gh pr list --repo philband/homebrew-tap --head "philband:$BRANCH" --state open --json number --jq 'length' | grep -qx 0; then
+          if gh pr list --repo philband/homebrew-tap --head "$BRANCH" --state open --json number --jq 'length' | grep -qx 0; then
             gh pr create --repo philband/homebrew-tap --base main --head "$BRANCH" \
               --title "chore: update $PROJECT to $RELEASE_TAG" \
               --body "Verified automated formula update for the latest signed, published, immutable $PROJECT release $RELEASE_TAG. Review the generated formula and require all CI checks before merging."
