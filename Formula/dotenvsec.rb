@@ -7,8 +7,8 @@ class Dotenvsec < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/philband/dotenvsec/releases/download/v0.8.0/dotenvsec_0.8.0_darwin_arm64.tar.gz"
-      sha256 "3413031747846e17fbe606e5984aa038e2c296a9fe2dc4b8b2c3df1380d8559d"
+      url "https://github.com/philband/dotenvsec/releases/download/v0.8.1/dotenvsec_0.8.1_darwin_arm64.tar.gz"
+      sha256 "0b3c7f99b64f767c797163d8a984ed0ce0fff8d958a21ceb47f7203c449fbace"
     else
       odie "dotenvsec supports macOS arm64 only; Intel macOS is not supported"
     end
@@ -16,8 +16,8 @@ class Dotenvsec < Formula
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/philband/dotenvsec/releases/download/v0.8.0/dotenvsec_0.8.0_linux_amd64.tar.gz"
-      sha256 "35d75a20ff70d1b561ce38dbac76a87c524d3a01b41ebaa50d7ecefd339fcc56"
+      url "https://github.com/philband/dotenvsec/releases/download/v0.8.1/dotenvsec_0.8.1_linux_amd64.tar.gz"
+      sha256 "4107b7e72c63c2c44c4dc46ccfb14ef149f791c025e469bd21db81c5dd7f1f8c"
     else
       odie "dotenvsec supports Linux amd64 only; Linux arm64 is not supported"
     end
