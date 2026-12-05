@@ -7,7 +7,10 @@ tag input. Scheduled automation discovers projects from `projects/*.yaml`.
    every field using `projects/dotenvsec.yaml` as the complete example.
 2. Add `templates/<project>.rb.tmpl`. Templates may use `{{PROJECT}}`,
    `{{REPOSITORY}}`, `{{TAG}}`, `{{VERSION}}`, and per-archive
-   `{{ARCHIVE_<KEY>}}`/`{{SHA256_<KEY>}}` placeholders.
+   `{{ARCHIVE_<KEY>}}`/`{{SHA256_<KEY>}}` placeholders. Do not add a `version`
+   stanza: `brew audit --strict` rejects it as redundant with the URL. Every
+   `url` must be `https://github.com/<repository>/releases/download/{{TAG}}/...`,
+   because `scripts/committed-tag.sh` reads the committed tag from those URLs.
 3. Declare every release asset exactly, including checksum and signature
    bundles, archives, and SBOMs. Declare every expected archive entry and
    executable.
