@@ -1,7 +1,6 @@
 class Dotenvsec < Formula
   desc "Fail-closed SOPS environment loader"
   homepage "https://github.com/philband/dotenvsec"
-  version "0.8.0"
   license "MIT"
 
   depends_on "sops"
